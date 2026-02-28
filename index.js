@@ -1,9 +1,11 @@
 import 'dotenv/config'
 import express from 'express'
+import cors from 'cors' 
 import bodyParser from 'body-parser'
 import footprintApi from './footprintApi.js'
-
+import { getEmissionsReport } from './emissionsController.js' 
 const app = express()
+app.use(cors()) 
 app.use(bodyParser.json())
 
 app.get('/', async (req, res) => {    
@@ -45,6 +47,14 @@ app.get('/', async (req, res) => {
   console.log(country.slice(0, 5))
 })
 
-app.listen(5000,() => {     
-  console.log('app is listening on port 5000')
-})
+app.get('/api/emissions-report', getEmissionsReport);
+
+
+const port = process.env.PORT || 5000;
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, () => {
+    console.log('app is listening on port 5000')
+  });
+}
+
+export default app
